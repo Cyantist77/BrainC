@@ -1,0 +1,28 @@
+#std_io;
+#"res/if_equal.bc";
+
+&msg_win:["Win !"];
+&msg_lose:["Lose..."];
+
+&magic_number:[1];
+42 ~> &magic_number;
+
+&if_equal_body: {
+    &std_out_txt_tgt:&msg_win;
+    @std_out_txt;
+};
+
+&else_equal_body: {
+    &std_out_txt_tgt:&msg_lose;
+    @std_out_txt;
+};
+
+&std_out_txt_tgt:["Enter number : "];
+@std_out_txt;
+
+@std_in_num;
+&std_in_num_res ~> &if_equal_left;
+
+&magic_number ~> &if_equal_right;
+
+@if_equal;

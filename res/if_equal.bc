@@ -1,0 +1,34 @@
+#std_io;
+
+&if_equal_left:[1];
+&if_equal_right:[1];
+
+&if_equal_cond:[1];
+&if_equal_temp:[1];
+&else_equal_cond:[1];
+
+&if_equal:{
+
+    0 ~> &if_equal_cond;
+    1 ~> &else_equal_cond;
+
+    &if_equal_left ~> &if_equal_temp;
+    &if_equal_right -- &if_equal_temp;
+
+    &if_equal_temp [
+        1 ~> &if_equal_cond;
+        0 ~> &if_equal_temp;
+    ];  
+
+    &if_equal_cond [
+        @else_equal_body;
+        0 ~> &else_equal_cond;
+        0 ~> &if_equal_cond;
+    ];
+
+    &else_equal_cond [
+        @if_equal_body;
+        0 ~> &else_equal_cond;
+    ];
+
+};

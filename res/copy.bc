@@ -1,0 +1,22 @@
+#std_io;
+
+&copy_src:["World"];
+&copy_dst:[100];
+
+&temp:[1];
+&temp <? &copy_dst;
+
+&count:[1];
+
+&temp [
+    &count => &copy_src;
+    &count => &copy_dst;
+
+    &copy_src ~> &copy_dst;
+
+    1 ++ &count;
+    1 -- &temp;
+];
+
+&std_out_txt_tgt:&copy_dst;
+@std_out_txt;

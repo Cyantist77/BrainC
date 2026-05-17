@@ -1,0 +1,31 @@
+#std_io;
+
+&hello:["Hello World"];
+&std_out_txt_tgt:&hello;
+&std_out_num_tgt:&hello;
+
+&if_zero_cond:[1];
+&if_zero_temp:[1];
+&else_zero_cond:[1];
+
+&if_zero_body:&std_out_txt;
+&else_zero_body:&std_out_num;
+
+&if_zero: {
+
+    1 ~> &else_zero_cond;
+
+    &if_zero_cond ~> &if_zero_temp;
+
+    &if_zero_temp [
+        @if_body;
+        0 ~> &else_zero_cond;
+        0 ~> &if_zero_temp;
+    ];
+
+    &else_zero_cond [
+        @else_zero_body;
+        0 ~> &else_zero_cond;
+    ];
+
+};
